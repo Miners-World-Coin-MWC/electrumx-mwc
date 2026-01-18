@@ -1300,6 +1300,38 @@ class PepecoinTestnet(Pepecoin):
     GENESIS_HASH = ('f9f4ea4ae7f6ea4c55040ede2019ba0a'
                     '53e262f46ec9bce3dcda2cb11f96fc52')
 
+class MinersWorldCoin(AuxPowMixin, Coin):
+    NAME = "MinersWorldCoin"
+    SHORTNAME = "MWC"
+    NET = "mainnet"
+    RPC_PORT = 5579
+    XPUB_VERBYTES = bytes.fromhex("0488b21e")
+    XPRV_VERBYTES = bytes.fromhex("0488ade4")
+    P2PKH_VERBYTE = bytes.fromhex("38")  # Addresses start with "9" - verified via RPC getnewaddress
+    P2SH_VERBYTES = (bytes.fromhex("16"),)  # P2SH addresses (matches PepeCoin structure)
+    WIF_BYTE = bytes.fromhex("9e")  # WIF private key format (matches PepeCoin structure)
+    GENESIS_HASH = ('884cbf45958cac7435aa19e90a015f27'
+                    '8533a30f60e40ca5565f1066ffdee99f')
+    PEERS = []
+    TX_COUNT = 839317
+    TX_COUNT_HEIGHT = 60000
+    TX_PER_BLOCK = 20
+    REORG_LIMIT = 2000
+    DESERIALIZER = lib_tx.DeserializerAuxPowSegWit
+
+class MinersWorldCoinTestnet(MinersWorldCoin):
+    NAME = "MinersWorldCoin"
+    SHORTNAME = "MWCTEST"
+    NET = "testnet"
+    RPC_PORT = 15579
+    XPUB_VERBYTES = bytes.fromhex("043587cf")
+    XPRV_VERBYTES = bytes.fromhex("04358394")
+    P2PKH_VERBYTE = bytes.fromhex("53")  # chainparams.cpp: base58Prefixes[PUBKEY_ADDRESS] = 83 (0x53)
+    P2SH_VERBYTES = (bytes.fromhex("c5"),)  # chainparams.cpp: base58Prefixes[SCRIPT_ADDRESS] = 197 (0xC5)
+    WIF_BYTE = bytes.fromhex("f0")  # chainparams.cpp: base58Prefixes[SECRET_KEY] = 240 (0xF0)
+    GENESIS_HASH = ('932fceff1b2f171868b1a460e59cf70'
+                    '1c8b2c324d07edfd5a58e3cd5dd3c2293')
+
 class Dogecoin(AuxPowMixin, Coin):
     NAME = "Dogecoin"
     SHORTNAME = "DOGE"
